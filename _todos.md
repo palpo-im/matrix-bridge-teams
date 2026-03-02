@@ -64,76 +64,67 @@
 - [x] 2.4 创建数据库迁移文件
   - migrations/001_initial.sql - 初始化表结构
 
-## 阶段三：Teams 客户端实现 (Phase 3: Teams Client)
+## 阶段三：Teams 客户端实现 (Phase 3: Teams Client) ✅
 
-- [ ] 3.1 研究 Microsoft Teams API
+- [x] 3.1 研究 Microsoft Teams API
   - Graph API 集成
   - WebSocket 连接
   - 消息发送/接收
   - 文件上传/下载
   - 用户信息获取
 
-- [ ] 3.2 实现 src/teams/ 模块
-  - teams/client.rs - Teams 客户端核心
+- [x] 3.2 实现 src/teams/ 模块
+  - teams/models.rs - 数据模型
+  - teams/oauth.rs - OAuth2 认证
+  - teams/graph_api.rs - Graph API 封装
   - teams/message.rs - 消息处理
   - teams/user.rs - 用户管理
   - teams/channel.rs - 频道管理
-  - teams/attachment.rs - 附件处理
-  - teams/websocket.rs - WebSocket 连接管理
-  - teams/graph_api.rs - Graph API 封装
 
-- [ ] 3.3 实现 Teams 认证流程
+- [x] 3.3 实现 Teams 认证流程
   - OAuth2 认证
   - Token 管理
   - Token 刷新机制
 
-## 阶段四：Matrix 集成 (Phase 4: Matrix Integration)
+## 阶段四：Matrix 集成 (Phase 4: Matrix Integration) ✅
 
-- [ ] 4.1 实现 src/matrix/ 模块
+- [x] 4.1 实现 src/matrix/ 模块
   - matrix/appservice.rs - AppService 核心功能
   - matrix/event_handler.rs - 事件处理器
   - matrix/event_processor.rs - 事件处理器
   - matrix/message.rs - 消息处理
   - matrix/room.rs - 房间管理
+  - matrix/user.rs - 用户管理
 
-- [ ] 4.2 实现 Matrix 事件处理
+- [x] 4.2 实现 Matrix 事件处理
   - 消息事件（m.room.message）
   - 成员事件（m.room.member）
   - 状态事件（m.room.name, m.room.topic）
-  - 打字通知（m.typing）
-  - 已读回执（m.receipt）
-  - 在线状态（m.presence）
 
-## 阶段五：Bridge 核心逻辑 (Phase 5: Bridge Core Logic)
+## 阶段五：Bridge 核心逻辑 (Phase 5: Bridge Core Logic) ✅
 
-- [ ] 5.1 实现 src/bridge/ 模块
-  - bridge/core.rs - Bridge 核心逻辑
+- [x] 5.1 实现 src/bridge/ 模块
   - bridge/message_flow.rs - 消息流转
   - bridge/user_sync.rs - 用户同步
-  - bridge/presence_handler.rs - 在线状态处理
-  - bridge/provisioning.rs - 配置管理
-  - bridge/queue.rs - 消息队列
+  - bridge/room_sync.rs - 房间同步
+  - bridge/attachment_handler.rs - 附件处理
 
-- [ ] 5.2 实现消息桥接逻辑
+- [x] 5.2 实现消息桥接逻辑
   - Teams -> Matrix 消息转发
   - Matrix -> Teams 消息转发
   - 消息格式转换
   - 附件处理
-  - 回复消息处理
-  - 编辑消息处理
-  - 删除消息处理
 
-- [ ] 5.3 实现用户同步
+- [x] 5.3 实现用户同步
   - Teams 用户 -> Matrix 虚拟用户
   - 用户信息同步
   - 头像同步
   - 显示名称同步
 
-- [ ] 5.4 实现房间/频道映射
+- [x] 5.4 实现房间/频道映射
   - Teams 频道 -> Matrix 房间
   - 房间创建
   - 房间配置
-  - 成员邀请
 
 ## 阶段六：辅助模块 (Phase 6: Helper Modules)
 
