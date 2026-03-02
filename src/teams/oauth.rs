@@ -5,7 +5,6 @@ use oauth2::{
     AuthUrl, ClientId, ClientSecret, RedirectUrl, TokenUrl, TokenResponse as OAuthTokenResponse,
 };
 use reqwest::Client as HttpClient;
-use secrecy::{ExposeSecret, Secret};
 use serde::{Deserialize, Serialize};
 use std::sync::Arc;
 use tokio::sync::RwLock;
@@ -28,7 +27,7 @@ pub struct OAuthToken {
 pub struct OAuth2Client {
     tenant_id: String,
     client_id: String,
-    client_secret: Secret<String>,
+    client_secret: String,
     redirect_uri: String,
     http_client: HttpClient,
     current_token: Arc<RwLock<Option<OAuthToken>>>,
@@ -39,7 +38,7 @@ impl OAuth2Client {
         Ok(Self {
             tenant_id: config.tenant_id.clone(),
             client_id: config.client_id.clone(),
-            client_secret: Secret::new(config.client_secret.clone()),
+            client_secret: config.client_secret.clone(),
             redirect_uri: config.redirect_uri.clone(),
             http_client: HttpClient::new(),
             current_token: Arc::new(RwLock::new(None)),
@@ -68,7 +67,7 @@ impl OAuth2Client {
         
         let params = [
             ("client_id", self.client_id.as_str()),
-            ("client_secret", self.client_secret.expose_secret()),
+            ("client_secret", self.client_secret.as_str()),
             ("code", code),
             ("redirect_uri", self.redirect_uri.as_str()),
             ("grant_type", "authorization_code"),
@@ -111,7 +110,7 @@ impl OAuth2Client {
 
         let params = [
             ("client_id", self.client_id.as_str()),
-            ("client_secret", self.client_secret.expose_secret()),
+            ("client_secret", self.client_secret.as_str()),
             ("refresh_token", refresh_token.as_str()),
             ("grant_type", "refresh_token"),
             ("scope", "https://graph.microsoft.com/.default"),

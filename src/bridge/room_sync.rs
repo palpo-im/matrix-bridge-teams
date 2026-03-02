@@ -1,7 +1,7 @@
 use anyhow::Result;
 
 use crate::db::DatabaseManager;
-use crate::teams::models::{TeamsChannel, TeamsChat};
+use crate::teams::{TeamsChannel, TeamsChat};
 
 pub struct RoomSync {
     db: Option<DatabaseManager>,

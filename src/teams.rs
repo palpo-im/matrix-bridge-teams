@@ -9,6 +9,7 @@ use std::sync::Arc;
 use tokio::sync::RwLock;
 
 use anyhow::Result;
+use tracing::info;
 
 use crate::bridge::BridgeCore;
 use crate::config::Config;
@@ -42,7 +43,7 @@ impl TeamsClient {
     }
 
     pub async fn authenticate(&self, code: &str) -> Result<()> {
-        let token = self.oauth_client.exchange_code_for_token(code).await?;
+        self.oauth_client.exchange_code_for_token(code).await?;
         info!("Teams authentication successful");
         Ok(())
     }

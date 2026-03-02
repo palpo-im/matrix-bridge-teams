@@ -12,6 +12,6 @@ mod sqlite;
 #[cfg(feature = "mysql")]
 mod mysql;
 
-pub use manager::DatabaseManager;
+pub use manager::{DatabaseBackendTrait, DatabaseManager};
 pub use models::{MessageMapping, RoomMapping, UserMapping};
 pub use error::DatabaseError;

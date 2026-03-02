@@ -9,9 +9,7 @@ use crate::config::Config;
 use crate::db::DatabaseManager;
 use crate::matrix::MatrixAppservice;
 
-use super::appservice::AppServiceHandler;
-use super::health::HealthHandler;
-use super::metrics::MetricsHandler;
+use super::{appservice, health, metrics};
 
 pub struct WebServer {
     config: Arc<Config>,
@@ -36,43 +34,39 @@ impl WebServer {
     }
 
     pub async fn start(&self) -> Result<()> {
-        let health_handler = HealthHandler::new(self.bridge.clone());
-        let metrics_handler = MetricsHandler::new();
-        let appservice_handler = AppServiceHandler::new(self.bridge.clone());
-
         let router = Router::new()
             .push(
                 Router::with_path("health")
-                    .get(health_handler.health_check)
+                    .get(health::health_check)
             )
             .push(
                 Router::with_path("status")
-                    .get(health_handler.status)
+                    .get(health::status)
             )
             .push(
                 Router::with_path("metrics")
-                    .get(metrics_handler.metrics)
+                    .get(metrics::metrics)
             )
             .push(
                 Router::with_path("_matrix/app/v1")
                     .push(
                         Router::with_path("transactions/<txn_id>")
-                            .put(appservice_handler.push_transaction)
+                            .put(appservice::push_transaction)
                     )
                     .push(
                         Router::with_path("users/<user_id>")
-                            .get(appservice_handler.query_user)
+                            .get(appservice::query_user)
                     )
                     .push(
                         Router::with_path("rooms/<room_alias>")
-                            .get(appservice_handler.query_room_alias)
+                            .get(appservice::query_room_alias)
                     )
             );
 
         let addr = format!("{}:{}", self.config.bridge.bind_address, self.config.bridge.port);
         info!("Starting web server on {}", addr);
         
-        let acceptor = TcpListener::new(&addr).bind().await;
+        let acceptor = TcpListener::new(addr.clone()).bind().await;
         Server::new(acceptor).serve(router).await;
 
         Ok(())

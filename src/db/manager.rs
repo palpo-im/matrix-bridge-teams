@@ -3,19 +3,24 @@ use async_trait::async_trait;
 
 use crate::config::DatabaseConfig;
 use crate::db::{DatabaseError, MessageMapping, RoomMapping, UserMapping};
+#[cfg(feature = "mysql")]
+use super::mysql::MysqlBackend;
+#[cfg(feature = "postgres")]
+use super::postgres::PostgresBackend;
+#[cfg(feature = "sqlite")]
+use super::sqlite::SqliteBackend;
 
-#[derive(Clone)]
 pub struct DatabaseManager {
     inner: DatabaseBackend,
 }
 
 enum DatabaseBackend {
     #[cfg(feature = "postgres")]
-    Postgres(postgres::PostgresBackend),
+    Postgres(PostgresBackend),
     #[cfg(feature = "sqlite")]
-    Sqlite(sqlite::SqliteBackend),
+    Sqlite(SqliteBackend),
     #[cfg(feature = "mysql")]
-    Mysql(mysql::MysqlBackend),
+    Mysql(MysqlBackend),
 }
 
 impl DatabaseManager {
@@ -26,7 +31,7 @@ impl DatabaseManager {
         let inner = if url.starts_with("postgres://") || url.starts_with("postgresql://") {
             #[cfg(feature = "postgres")]
             {
-                DatabaseBackend::Postgres(postgres::PostgresBackend::new(url).await?)
+                DatabaseBackend::Postgres(PostgresBackend::new(url).await?)
             }
             #[cfg(not(feature = "postgres"))]
             {
@@ -35,7 +40,7 @@ impl DatabaseManager {
         } else if url.starts_with("sqlite://") {
             #[cfg(feature = "sqlite")]
             {
-                DatabaseBackend::Sqlite(sqlite::SqliteBackend::new(url).await?)
+                DatabaseBackend::Sqlite(SqliteBackend::new(url).await?)
             }
             #[cfg(not(feature = "sqlite"))]
             {
@@ -44,7 +49,7 @@ impl DatabaseManager {
         } else if url.starts_with("mysql://") || url.starts_with("mariadb://") {
             #[cfg(feature = "mysql")]
             {
-                DatabaseBackend::Mysql(mysql::MysqlBackend::new(url).await?)
+                DatabaseBackend::Mysql(MysqlBackend::new(url).await?)
             }
             #[cfg(not(feature = "mysql"))]
             {
@@ -53,7 +58,7 @@ impl DatabaseManager {
         } else {
             #[cfg(feature = "postgres")]
             {
-                DatabaseBackend::Postgres(postgres::PostgresBackend::new(url).await?)
+                DatabaseBackend::Postgres(PostgresBackend::new(url).await?)
             }
             #[cfg(not(feature = "postgres"))]
             {

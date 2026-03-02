@@ -1,7 +1,7 @@
 use anyhow::Result;
 
 use crate::db::DatabaseManager;
-use crate::teams::models::TeamsUser;
+use crate::teams::TeamsUser;
 
 pub struct UserSync {
     db: Option<DatabaseManager>,

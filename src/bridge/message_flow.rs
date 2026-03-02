@@ -1,7 +1,7 @@
 use anyhow::Result;
 
 use crate::matrix::message::MatrixMessage;
-use crate::teams::models::TeamsMessage;
+use crate::teams::TeamsMessage;
 
 pub struct MessageFlow;
 

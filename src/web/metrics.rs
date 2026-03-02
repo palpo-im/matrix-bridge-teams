@@ -1,29 +1,17 @@
 use salvo::prelude::*;
 use serde::Serialize;
 
-#[derive(Clone)]
-pub struct MetricsHandler;
-
-impl MetricsHandler {
-    pub fn new() -> Self {
-        Self
-    }
-}
-
 #[handler]
-impl MetricsHandler {
-    #[handler]
-    pub async fn metrics(&self, _req: &mut Request, _depot: &mut Depot, res: &mut Response) {
-        let metrics = MetricsResponse {
-            messages_bridge_total: 0,
-            messages_bridge_teams_to_matrix: 0,
-            messages_bridge_matrix_to_teams: 0,
-            errors_total: 0,
-            uptime_seconds: 0,
-        };
+pub async fn metrics(_req: &mut Request, _depot: &mut Depot, res: &mut Response) {
+    let snapshot = MetricsResponse {
+        messages_bridge_total: 0,
+        messages_bridge_teams_to_matrix: 0,
+        messages_bridge_matrix_to_teams: 0,
+        errors_total: 0,
+        uptime_seconds: 0,
+    };
 
-        res.render(Text::Plain(prometheus_format(&metrics)));
-    }
+    res.render(Text::Plain(prometheus_format(&snapshot)));
 }
 
 #[derive(Serialize)]
@@ -35,7 +23,7 @@ struct MetricsResponse {
     uptime_seconds: u64,
 }
 
-fn prometheus_format(metrics: &MetricsResponse) -> String {
+fn prometheus_format(snapshot: &MetricsResponse) -> String {
     format!(
         r#"# HELP messages_bridge_total Total number of messages bridged
 # TYPE messages_bridge_total counter
@@ -57,10 +45,10 @@ errors_total {}
 # TYPE uptime_seconds gauge
 uptime_seconds {}
 "#,
-        metrics.messages_bridge_total,
-        metrics.messages_bridge_teams_to_matrix,
-        metrics.messages_bridge_matrix_to_teams,
-        metrics.errors_total,
-        metrics.uptime_seconds
+        snapshot.messages_bridge_total,
+        snapshot.messages_bridge_teams_to_matrix,
+        snapshot.messages_bridge_matrix_to_teams,
+        snapshot.errors_total,
+        snapshot.uptime_seconds
     )
 }
