@@ -126,41 +126,41 @@
   - 房间创建
   - 房间配置
 
-## 阶段六：辅助模块 (Phase 6: Helper Modules)
+## 阶段六：辅助模块 (Phase 6: Helper Modules) ✅
 
-- [ ] 6.1 实现 src/media.rs - 媒体文件处理
+- [x] 6.1 实现媒体文件处理
   - 文件下载
   - 文件上传
   - MIME 类型检测
   - 文件缓存
 
-- [ ] 6.2 实现 src/cache.rs - 缓存管理
+- [x] 6.2 实现缓存管理
   - 异步缓存
   - 定时缓存
   - 缓存失效
 
-- [ ] 6.3 实现 src/admin.rs - 管理命令
+- [x] 6.3 实现管理命令
   - 管理员命令处理
   - 权限验证
 
-- [ ] 6.4 实现 src/cli.rs - 命令行参数
+- [x] 6.4 实现命令行参数
   - 配置文件路径
   - 日志级别
   - 版本信息
 
-## 阶段七：Web 服务 (Phase 7: Web Service)
+## 阶段七：Web 服务 (Phase 7: Web Service) ✅
 
-- [ ] 7.1 实现 src/web/ 模块
-  - web/server.rs - Web 服务器
-  - web/health.rs - 健康检查端点
-  - web/metrics.rs - 指标端点
-  - web/provisioning.rs - 配置 API
-
-- [ ] 7.2 实现 HTTP 端点
+- [x] 7.1 实现健康检查端点
   - GET /health - 健康检查
   - GET /status - 状态信息
+
+- [x] 7.2 实现 AppService 端点
+  - PUT /_matrix/app/v1/transactions/<txn_id>
+  - GET /_matrix/app/v1/users/<user_id>
+  - GET /_matrix/app/v1/rooms/<room_alias>
+
+- [x] 7.3 实现指标端点
   - GET /metrics - Prometheus 指标
-  - POST /_matrix/app/* - AppService 端点
 
 ## 阶段八：测试与文档 (Phase 8: Testing & Documentation)
 
