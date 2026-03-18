@@ -1,3 +1,4 @@
+mod kdl_support;
 mod parser;
 mod validator;
 
@@ -126,8 +127,22 @@ pub struct MetricsConfig {
 impl Config {
     pub fn load() -> anyhow::Result<Self> {
         let config_path = std::env::var("CONFIG_PATH")
-            .unwrap_or_else(|_| "config/config.yaml".to_string());
-        
-        parser::parse_config(&PathBuf::from(&config_path))
+            .unwrap_or_else(|_| {
+                if std::path::Path::new("config/config.kdl").exists() {
+                    "config/config.kdl".to_string()
+                } else {
+                    "config/config.yaml".to_string()
+                }
+            });
+
+        let path = PathBuf::from(&config_path);
+        if kdl_support::is_kdl_file(&path) {
+            let content = std::fs::read_to_string(&path)?;
+            let config: Config = kdl_support::parse_kdl_config(&content)
+                .map_err(|e| anyhow::anyhow!(e))?;
+            return Ok(config);
+        }
+
+        parser::parse_config(&path)
     }
 }
